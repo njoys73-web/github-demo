@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Connection Dashboard</title>
+    <meta name="description" content="GitHub와 로컬 개발 환경 간의 성공적인 연동을 축하하고 관리하는 대시보드 인터페이스입니다.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="glow-bg-secondary"></div>
+
+    <main class="container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo">
+                <i class="fa-brands fa-github logo-icon"></i>
+                <span class="logo-text">GitLink <span class="accent">Hub</span></span>
+            </div>
+            <div class="connection-status-badge">
+                <span class="pulse-dot"></span>
+                <span>GitHub Connected</span>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">Hello, <span class="highlight">njoys73-web</span>!</h1>
+            <p class="hero-subtitle">로컬 개발 환경과 GitHub의 연결이 성공적으로 완료되었습니다. 멋진 프로젝트의 시작을 축하합니다.</p>
+        </section>
+
+        <!-- Grid Layout -->
+        <div class="dashboard-grid">
+            <!-- Left Card: Connection Status & Git Config -->
+            <div class="card status-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-circle-check header-icon text-success"></i>
+                    <h2>연동 상태 및 설정 정보</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="info-list">
+                        <li>
+                            <span class="label">GitHub 계정</span>
+                            <span class="value" id="github-username">njoys73-web</span>
+                        </li>
+                        <li>
+                            <span class="label">등록 이메일</span>
+                            <span class="value" id="github-email">njoys73@gmail.com</span>
+                        </li>
+                        <li>
+                            <span class="label">보안 연결 방식</span>
+                            <span class="value badge">SSH (Ed25519)</span>
+                        </li>
+                        <li>
+                            <span class="label">연동 서버</span>
+                            <span class="value">github.com [포트 22]</span>
+                        </li>
+                        <li>
+                            <span class="label">연결 안정성</span>
+                            <span class="value text-success" id="connection-latency"><i class="fa-solid fa-bolt"></i> 14ms (최상)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Card: Interactive Terminal Simulator -->
+            <div class="card terminal-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-terminal header-icon"></i>
+                    <h2>Git 커밋 시뮬레이터</h2>
+                    <button class="btn btn-sm btn-outline" id="btn-clear-logs"><i class="fa-solid fa-trash"></i> 비우기</button>
+                </div>
+                <div class="card-body terminal-body">
+                    <div class="terminal-screen" id="terminal-screen">
+                        <div class="line comment"># 로컬에서 코드를 수정한 뒤 GitHub에 푸시하는 단계를 시뮬레이션합니다.</div>
+                        <div class="line command"><span class="prompt">$</span> git status</div>
+                        <div class="line output">On branch main<br>Your branch is up to date with 'origin/main'.<br>Changes not staged for commit:<br>  (use "git add <file>..." to update what will be committed)<br>	modified:   app.js<br>no changes added to commit (use "git add")</div>
+                        <div class="line command-active"><span class="prompt">$</span> <span class="typing-placeholder">코드를 변경하고 아래 버튼을 클릭하여 커밋하세요.</span></div>
+                    </div>
+                    <div class="terminal-actions">
+                        <button class="btn btn-primary" id="btn-git-add"><i class="fa-solid fa-plus"></i> 1. git add .</button>
+                        <button class="btn btn-secondary" id="btn-git-commit" disabled><i class="fa-solid fa-message"></i> 2. git commit</button>
+                        <button class="btn btn-accent" id="btn-git-push" disabled><i class="fa-solid fa-cloud-arrow-up"></i> 3. git push origin main</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guide Section -->
+        <section class="git-instructions">
+            <h2 class="section-title"><i class="fa-solid fa-book-open"></i> 실제 저장소 연동 명령어 가이드</h2>
+            <div class="instruction-grid">
+                <div class="instruction-step">
+                    <div class="step-num">01</div>
+                    <h3>로컬 폴더에서 Git 시작하기</h3>
+                    <p>현재 폴더에서 새로운 Git 저장소를 생성합니다.</p>
+                    <pre><code>git init</code></pre>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-num">02</div>
+                    <h3>GitHub 저장소(원격) 연결</h3>
+                    <p>GitHub에서 만든 저장소의 SSH 주소를 연동합니다.</p>
+                    <pre><code>git remote add origin git@github.com:njoys73-web/[저장소이름].git</code></pre>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-num">03</div>
+                    <h3>첫 코드 올리기 (Push)</h3>
+                    <p>코드를 스테이징하고 커밋한 후 GitHub 브랜치로 보냅니다.</p>
+                    <pre><code>git add .
+git commit -m "First Commit"
+git branch -M main
+git push -u origin main</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Antigravity IDE. Crafted for elegant pair-programming.</p>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
